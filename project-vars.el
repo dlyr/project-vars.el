@@ -79,6 +79,7 @@
   (with-temp-file project-vars-save-file
     (let ((print-length nil)
           (print-level nil))
+      (project-vars--save-vars)
       (prin1 project-vars--store (current-buffer)))))
 
 (defun project-vars--load-from-file ()
@@ -109,6 +110,7 @@
   (if project-vars-mode
       (progn
         (project-vars--load-from-file)
+        (project-vars--restore-vars)
         (add-hook 'find-file-hook #'project-vars--maybe-switch)
         (add-hook 'project-switch-project-hook #'project-vars--maybe-switch)
         (add-hook 'kill-emacs-hook #'project-vars--save-to-file)
